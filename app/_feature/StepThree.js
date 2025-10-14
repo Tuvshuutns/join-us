@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
+import { RightIcon } from "../icons/RightIcon";
+import { LeftIcon } from "../icons/LeftIcon";
 
 export const StepThree = ({ handleNextStep, handleBackStep }) => {
   const dateRef = useRef(null);
@@ -158,12 +160,7 @@ export const StepThree = ({ handleNextStep, handleBackStep }) => {
 
       <div className="buttons">
         <button className="Back" onClick={handleBackStep}>
-          <Image
-            src="/Vector1.png"
-            alt="Previous step arrow"
-            width={16}
-            height={16}
-          />{" "}
+          <LeftIcon />
           Back
         </button>
         <button
@@ -171,13 +168,8 @@ export const StepThree = ({ handleNextStep, handleBackStep }) => {
           className="Continue"
           onClick={handleContinue}
         >
-          Submit 3/3{" "}
-          <Image
-            src="/Vector.png"
-            alt="Submit arrow"
-            width={16}
-            height={16}
-          />
+          Submit 3/3
+          <RightIcon />
         </button>
       </div>
     </div>

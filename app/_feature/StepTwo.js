@@ -2,6 +2,8 @@
 import Image from "next/image";
 import { FormInput } from "../_components/form-input";
 import { useState, useRef, useEffect } from "react";
+import { RightIcon } from "../icons/RightIcon";
+import { LeftIcon } from "../icons/LeftIcon";
 
 export const StepTwo = ({ handleNextStep, handleBackStep }) => {
   const emailRef = useRef(null);
@@ -146,12 +148,7 @@ export const StepTwo = ({ handleNextStep, handleBackStep }) => {
 
       <div className="buttons">
         <button className="Back" onClick={handleBackStep}>
-          <Image
-            src="/Vector1.png"
-            alt="Previous step arrow"
-            width={16}
-            height={16}
-          />{" "}
+          <LeftIcon />
           Back
         </button>
         <button
@@ -159,13 +156,8 @@ export const StepTwo = ({ handleNextStep, handleBackStep }) => {
           className="Continue"
           onClick={handleContinue}
         >
-          Continue 2/3{" "}
-          <Image
-            src="/Vector.png"
-            alt="Next step arrow"
-            width={16}
-            height={16}
-          />
+          Continue 2/3
+          <RightIcon />
         </button>
       </div>
     </div>

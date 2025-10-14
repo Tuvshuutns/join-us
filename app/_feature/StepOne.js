@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { FormInput } from "../_components/form-input";
 import { useState, useRef, useEffect } from "react";
+import { RightIcon } from "../icons/RightIcon";
 
 export const StepOne = ({ handleNextStep }) => {
   const firstNameRef = useRef(null);
@@ -128,8 +129,8 @@ export const StepOne = ({ handleNextStep }) => {
         className="Continue"
         onClick={handleContinue}
       >
-        Continue 1/3{" "}
-        <Image src="/Vector.png" alt="Next step arrow" width={16} height={16} />
+        Continue 1/3
+        <RightIcon />
       </button>
     </div>
   );
