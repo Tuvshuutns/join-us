@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { FormInput } from "../_components/form-input";
 import { useState, useRef, useEffect } from "react";
 
@@ -90,7 +91,14 @@ export const StepTwo = ({ handleNextStep, handleBackStep }) => {
     <div className="container">
       <div className="card">
         <div className="header">
-          <img className="logo" src="pine.svg" alt="Join Us" />
+          <Image
+            className="logo"
+            src="/pine.svg"
+            alt="Join Us logo"
+            width={64}
+            height={64}
+            priority
+          />
           <h1>Join Us! 😎</h1>
           <p>Please provide all current information accurately.</p>
         </div>
@@ -138,14 +146,26 @@ export const StepTwo = ({ handleNextStep, handleBackStep }) => {
 
       <div className="buttons">
         <button className="Back" onClick={handleBackStep}>
-          <img src="Vector1.png" alt="Arrow" /> Back
+          <Image
+            src="/Vector1.png"
+            alt="Previous step arrow"
+            width={16}
+            height={16}
+          />{" "}
+          Back
         </button>
         <button
           ref={continueBtnRef}
           className="Continue"
           onClick={handleContinue}
         >
-          Continue 2/3 <img src="Vector.png" alt="Arrow" />
+          Continue 2/3{" "}
+          <Image
+            src="/Vector.png"
+            alt="Next step arrow"
+            width={16}
+            height={16}
+          />
         </button>
       </div>
     </div>

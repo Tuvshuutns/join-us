@@ -24,3 +24,5 @@ export const FormInput = forwardRef(
     );
   }
 );
+
+FormInput.displayName = "FormInput";
