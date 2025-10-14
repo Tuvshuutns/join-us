@@ -5,17 +5,15 @@ import { StepThree } from "./_feature/StepThree";
 import { StepTwo } from "./_feature/StepTwo";
 
 import "./index.css";
-import { useState, useRef } from "react";
+import { useState } from "react";
 
 export default function Home() {
   const [step, setStep] = useState(1);
   const handleNextStep = () => {
-    setStep(step + 1);
+    setStep((prev) => Math.min(prev + 1, 4));
   };
   const handleBackStep = () => {
-    if (step === 1) {
-      return;
-    } else setStep(step - 1);
+    setStep((prev) => (prev > 1 ? prev - 1 : prev));
   };
   return (
     <>

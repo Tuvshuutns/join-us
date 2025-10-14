@@ -53,14 +53,25 @@ export const StepThree = ({ handleNextStep, handleBackStep }) => {
   useEffect(() => {
     const savedData = localStorage.getItem("formData");
     if (savedData) {
-      setFormData(JSON.parse(savedData));
+      try {
+        const parsed = JSON.parse(savedData);
+        if (parsed && typeof parsed === "object") {
+          setFormData((prev) => ({ ...prev, ...parsed }));
+        }
+      } catch (error) {
+        console.error("Failed to parse saved form data", error);
+      }
     }
   }, []);
 
   useEffect(() => {
     const savedData = localStorage.getItem("preview");
     if (savedData) {
-      setPreview(JSON.parse(savedData));
+      try {
+        setPreview(JSON.parse(savedData));
+      } catch (error) {
+        console.error("Failed to parse saved preview data", error);
+      }
     }
   }, []);
 

@@ -61,7 +61,14 @@ export const StepTwo = ({ handleNextStep, handleBackStep }) => {
   useEffect(() => {
     const savedData = localStorage.getItem("formData");
     if (savedData) {
-      setFormData(JSON.parse(savedData));
+      try {
+        const parsed = JSON.parse(savedData);
+        if (parsed && typeof parsed === "object") {
+          setFormData((prev) => ({ ...prev, ...parsed }));
+        }
+      } catch (error) {
+        console.error("Failed to parse saved form data", error);
+      }
     }
   }, []);
 
